@@ -1,17 +1,17 @@
-import sys
 import os
+from dotenv import load_dotenv
 from langchain_openai import ChatOpenAI
 
-# Add parent directory to path for imports
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+# Load environment variables
+load_dotenv()
 
-try:
-    from config import OPENAI_API_KEY
-except ImportError:
-    print("Error: config.py not found. Please create a config.py file with OPENAI_API_KEY.")
-    raise
+# Get API key from .env
+OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
 
+if not OPENAI_API_KEY:
+    raise ValueError("OPENAI_API_KEY not found in .env file")
 
+# Create LLM instance
 llm = ChatOpenAI(
     model="gpt-4o-mini",
     temperature=0.3,
